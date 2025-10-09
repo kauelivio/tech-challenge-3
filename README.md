@@ -1,4 +1,4 @@
-# 💰 Bytebank - Tech Challenge #3
+# Bytebank - Tech Challenge #3
 
 Bem-vindo ao **Bytebank Mobile**, o aplicativo desenvolvido em **React Native (Expo)** como parte do **Tech Challenge #3**.  
 Essa versão traz uma experiência completa para gerenciamento de **transações financeiras pessoais**, com autenticação, gráficos dinâmicos, filtros inteligentes e integração direta com o **Firebase**.
