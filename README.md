@@ -10,15 +10,15 @@ Essa versão traz uma experiência completa para gerenciamento de **transações
 O app foi desenvolvido para permitir ao usuário controlar suas finanças de forma prática e intuitiva.  
 Atualmente, ele oferece:
 
-- 🔐 **Autenticação de usuário** com Firebase Authentication  
-- 💸 **Criação, edição e exclusão** de transações  
-- 🧾 **Exibição detalhada** de cada transação (valor, categoria, tipo, comprovante, etc.)  
-- 📊 **Dashboard interativo** com gráfico de resumo mensal  
-- 🔍 **Filtros dinâmicos** por categoria e período  
-- 📆 **Visualização de transações do mês atual**  
-- ☁️ **Persistência de dados** em **Cloud Firestore**  
-- 📷 Suporte a **comprovantes (receiptUrl)**  
-- ⚙️ **Arquitetura modular e organizada**, com contexts, componentes reutilizáveis e rotas gerenciadas via `expo-router`
+- **Autenticação de usuário** com Firebase Authentication  
+- **Criação, edição e exclusão** de transações  
+- **Exibição detalhada** de cada transação (valor, categoria, tipo, comprovante, etc.)  
+- **Dashboard interativo** com gráfico de resumo mensal  
+- **Filtros dinâmicos** por categoria e período  
+- **Visualização de transações do mês atual**  
+- **Persistência de dados** em **Cloud Firestore**  
+- Suporte a **comprovantes (receiptUrl)**  
+- **Arquitetura modular e organizada**, com contexts, componentes reutilizáveis e rotas gerenciadas via `expo-router`
 
 ## 🧩 Estrutura do Projeto
 
