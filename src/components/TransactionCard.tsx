@@ -2,6 +2,7 @@ import { Feather } from "@expo/vector-icons";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { Transaction } from '../contexts/TransactionsContext';
+import { formatCurrency } from '../utils/formatCurrency';
 
 type Props = {
     transaction: Transaction;
@@ -72,7 +73,7 @@ export const TransactionCard = ({ transaction, onPress }: Props) => {
                     color: isExpense ? "#E74C3C" : "#2ECC71",
                 }}
             >
-                {isExpense ? "-" : "+"} R$ {transaction.amount.toFixed(2)}
+                {isExpense ? "-" : "+"} {formatCurrency(transaction.amount)}
             </Text>
         </TouchableOpacity>
     );

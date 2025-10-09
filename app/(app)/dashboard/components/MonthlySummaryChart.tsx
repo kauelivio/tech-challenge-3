@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/src/utils/formatCurrency';
 import React, { useMemo } from "react";
 import { Dimensions, StyleSheet, Text, View } from "react-native";
 import { BarChart } from "react-native-chart-kit";
@@ -74,13 +75,13 @@ const MonthlySummaryChart = ({ transactions }: { transactions: any[] }) => {
                 <View style={styles.summaryItem}>
                     <Text style={styles.label}>Total de Receitas</Text>
                     <Text style={[styles.value, { color: "#2ECC71" }]}>
-                        R$ {income.toFixed(2)}
+                        {formatCurrency(income)}
                     </Text>
                 </View>
                 <View style={styles.summaryItem}>
                     <Text style={styles.label}>Total de Despesas</Text>
                     <Text style={[styles.value, { color: "#E74C3C" }]}>
-                        R$ {expense.toFixed(2)}
+                        {formatCurrency(expense)}
                     </Text>
                 </View>
             </View>
