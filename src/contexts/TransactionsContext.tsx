@@ -107,10 +107,6 @@ export const TransactionsProvider = ({ children }: any) => {
             };
         });
 
-        console.log(filters)
-        console.log(reset)
-        console.log(list)
-
         lastVisibleRef.current = snapshot.docs[snapshot.docs.length - 1];
 
         setTransactions((prev) => (reset ? list : [...prev, ...list]));
@@ -126,9 +122,6 @@ export const TransactionsProvider = ({ children }: any) => {
         const now = new Date();
         const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
         const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
-
-        console.log(startOfMonth)
-        console.log(endOfMonth)
 
         let q = query(
             collection(db, "transactions"),

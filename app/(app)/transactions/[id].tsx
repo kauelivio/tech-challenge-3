@@ -10,10 +10,6 @@ export default function TransactionDetailsScreen() {
 
     const transaction = transactions.find((t: any) => t.id === id);
 
-    console.log(transaction)
-    console.log(transaction?.receiptUrl?.toString())
-
-
     if (!transaction) {
         return (
             <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>

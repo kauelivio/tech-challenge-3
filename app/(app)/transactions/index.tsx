@@ -4,7 +4,7 @@ import { Feather } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { FlatList, Modal, Platform, Pressable, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Modal, Platform, Pressable, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 const categories = [
     "Alimentação",
@@ -77,7 +77,7 @@ export default function TransactionsListScreen() {
                     marginBottom: 16,
                 }}
             >
-                <View style={{ flexDirection: "row", flex: 1, justifyContent: "space-around" }}>
+                <View style={{ flexDirection: "row", flex: 1, justifyContent: "space-between" }}>
                     {["all", "income", "expense"].map((type) => (
                         <TouchableOpacity
                             key={type}
@@ -106,7 +106,7 @@ export default function TransactionsListScreen() {
                     onPress={() => setShowSearchBar((prev) => !prev)}
                     activeOpacity={1}
                     style={{
-                        marginLeft: 10,
+                        marginLeft: 24,
                         backgroundColor: "#fff",
                         borderRadius: 30,
                         padding: 10,
@@ -382,41 +382,13 @@ export default function TransactionsListScreen() {
                 </View>
             </Modal>
 
-            <FlatList
-                onEndReached={fetchMoreTransactions}
-                onEndReachedThreshold={0.4}
-                data={filteredTransactions}
-                keyExtractor={(item, index) => `${item.id}-${index}`}
-                renderItem={({ item }) => (
-                    <TransactionCard
-                        transaction={item}
-                        onPress={() => router.push(`/transactions/${item.id}`)}
-                    />
-                )}
-                showsVerticalScrollIndicator={false}
-                ListFooterComponent={() => loading ? (
-                    <Text style={{
-                        textAlign: "center",
-                        color: "#888",
-                        marginTop: 40,
-                        fontSize: 16,
-                    }}>
-                        Carregando...
-                    </Text>
-                ) : !hasMore && !loading && (
-                    <Text style={{
-                        textAlign: "center",
-                        color: "#888",
-                        marginTop: 40,
-                        fontSize: 16,
-                    }}>
-                        Fim das transações
-                    </Text>
-                )}
-            />
-
-
-            {filteredTransactions.length === 0 && (
+            {(loading && filteredTransactions.length === 0) && (
+                <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+                    <ActivityIndicator size="large" color="#007AFF" />
+                    <Text style={{ marginTop: 12, color: "#999" }}>Carregando transações...</Text>
+                </View>
+            )}
+            {filteredTransactions.length === 0 ? (
                 <Text
                     style={{
                         textAlign: "center",
@@ -427,7 +399,40 @@ export default function TransactionsListScreen() {
                 >
                     Nenhuma transação encontrada
                 </Text>
-            )}
+            ) :
+                <FlatList
+                    onEndReached={fetchMoreTransactions}
+                    onEndReachedThreshold={0.4}
+                    data={filteredTransactions}
+                    keyExtractor={(item, index) => `${item.id}-${index}`}
+                    renderItem={({ item }) => (
+                        <TransactionCard
+                            transaction={item}
+                            onPress={() => router.push(`/transactions/${item.id}`)}
+                        />
+                    )}
+                    showsVerticalScrollIndicator={false}
+                    ListFooterComponent={() => loading ? (
+                        <Text style={{
+                            textAlign: "center",
+                            color: "#888",
+                            marginTop: 40,
+                            fontSize: 16,
+                        }}>
+                            Carregando...
+                        </Text>
+                    ) : !hasMore && !loading && (
+                        <Text style={{
+                            textAlign: "center",
+                            color: "#888",
+                            marginTop: 40,
+                            fontSize: 16,
+                        }}>
+                            Fim das transações
+                        </Text>
+                    )}
+                />
+            }
 
             <TouchableOpacity
                 onPress={() => router.replace("/transactions/new")}

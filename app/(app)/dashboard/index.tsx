@@ -1,5 +1,6 @@
 import { useTransactions } from "@/src/contexts/TransactionsContext";
-import React, { useEffect } from "react";
+import { useFocusEffect } from '@react-navigation/native';
+import React, { useCallback } from "react";
 import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 import DailyAverageChart from "./components/DailyAverageChart";
 import FinancialAnalysis from "./components/FinancialAnalysis";
@@ -11,9 +12,11 @@ import MostExpensiveCategoryChart from "./components/MostExpensiveCategoryChart"
 export default function DashboardScreen() {
   const { monthTransactions, fetchAllMonthTransactions, loading } = useTransactions();
 
-  useEffect(() => {
-    fetchAllMonthTransactions();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      fetchAllMonthTransactions();
+    }, [])
+  );
 
   if (!monthTransactions.length) {
 

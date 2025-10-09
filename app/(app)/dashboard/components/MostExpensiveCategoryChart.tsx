@@ -20,13 +20,6 @@ const MostExpensiveCategoryChart = ({ transactions }: any) => {
         legendFontSize: 14,
     }));
 
-    if (!data.length)
-        return (
-            <View style={{ backgroundColor: "#fff", borderRadius: 16, padding: 20, marginVertical: 8 }}>
-                <Text style={{ color: "#999", fontStyle: "italic" }}>Sem despesas registradas</Text>
-            </View>
-        );
-
     return (
         <View
             style={{
@@ -41,24 +34,27 @@ const MostExpensiveCategoryChart = ({ transactions }: any) => {
             }}
         >
             <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 8 }}>Gastos por Categoria</Text>
-            <PieChart
-                data={data.map((d) => ({
-                    name: d.name,
-                    population: d.amount,
-                    color: d.color,
-                    legendFontColor: d.legendFontColor,
-                    legendFontSize: d.legendFontSize,
-                }))}
-                width={screenWidth - 32}
-                height={200}
-                chartConfig={{
-                    backgroundColor: "#fff",
-                    color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                }}
-                accessor="population"
-                backgroundColor="transparent"
-                paddingLeft="15"
-            />
+            {!data.length ?
+                <Text style={{ color: "#999", fontStyle: "italic" }}>Sem despesas registradas</Text> :
+                <PieChart
+                    data={data.map((d) => ({
+                        name: d.name,
+                        population: d.amount,
+                        color: d.color,
+                        legendFontColor: d.legendFontColor,
+                        legendFontSize: d.legendFontSize,
+                    }))}
+                    width={screenWidth - 32}
+                    height={200}
+                    chartConfig={{
+                        backgroundColor: "#fff",
+                        color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                    }}
+                    accessor="population"
+                    backgroundColor="transparent"
+                    paddingLeft="-6"
+                />
+            }
         </View>
     );
 };
