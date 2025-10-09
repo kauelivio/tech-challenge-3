@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/src/utils/formatCurrency';
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 
@@ -11,7 +12,6 @@ const DailyAverageChart = ({ transactions }: any) => {
         const days = new Set(expenses.map((t: any) => new Date(t.createdAt).toDateString())).size;
         setAverage(total / days);
     }
-
 
     return (
         <View style={{
@@ -27,7 +27,7 @@ const DailyAverageChart = ({ transactions }: any) => {
             <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 8 }}>Média Diária de Gastos</Text>
             {!expenses.length ?
                 <Text style={{ color: "#999", fontStyle: "italic" }}>Sem despesas para calcular média</Text> :
-                <Text style={{ fontSize: 16, fontWeight: "600" }}>R$ {average?.toFixed(2)} / dia</Text>
+                <Text style={{ fontSize: 16, fontWeight: "600" }}>{formatCurrency(average)} / dia</Text>
             }
         </View>
     );

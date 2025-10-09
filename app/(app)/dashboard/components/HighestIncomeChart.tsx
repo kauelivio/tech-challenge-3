@@ -1,4 +1,5 @@
 import { Transaction } from '@/src/contexts/TransactionsContext';
+import { formatCurrency } from '@/src/utils/formatCurrency';
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 
@@ -29,9 +30,9 @@ const HighestIncomeChart = ({ transactions }: any) => {
                 <Text style={{ color: "#999", fontStyle: "italic" }}>Sem receitas registradas</Text> :
                 (
                     <>
-                        <Text style={{ fontSize: 16 }}>Origem: {highest?.category}</Text>
+                        <Text style={{ fontSize: 16 }}>Origem: {highest?.description}</Text>
                         <Text style={{ fontSize: 20, fontWeight: "700", color: "#2ECC71" }}>
-                            R$ {highest?.amount.toFixed(2)}
+                            {formatCurrency(highest?.amount)}
                         </Text>
                     </>
 

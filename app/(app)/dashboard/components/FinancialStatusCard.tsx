@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/src/utils/formatCurrency';
 import React from "react";
 import { Text, View } from "react-native";
 
@@ -26,8 +27,8 @@ const FinancialStatusCard = ({ transactions }: any) => {
       <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 8 }}>Resumo Financeiro</Text>
 
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <Text style={{ color: "#2ECC71", fontWeight: "600" }}>Receitas: R$ {income.toFixed(2)}</Text>
-        <Text style={{ color: "#E74C3C", fontWeight: "600" }}>Despesas: R$ {expense.toFixed(2)}</Text>
+        <Text style={{ color: "#2ECC71", fontWeight: "600" }}>Receitas: {formatCurrency(income)}</Text>
+        <Text style={{ color: "#E74C3C", fontWeight: "600" }}>Despesas: {formatCurrency(expense)}</Text>
       </View>
 
       <Text
@@ -38,7 +39,7 @@ const FinancialStatusCard = ({ transactions }: any) => {
           color: balance >= 0 ? "#2ECC71" : "#E74C3C",
         }}
       >
-        Saldo: R$ {balance.toFixed(2)}
+        Saldo: {formatCurrency(balance)}
       </Text>
     </View>
   );
